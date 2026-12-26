@@ -83,7 +83,12 @@ theorem exists_arc {A P r Q : V} {z : G.Walk A A} (hz : z.IsCycle) (hP : P ∈ z
 /-- **The theorem on local balance** (`harary1955:local-balance`). If a connected signed graph `G` is
 balanced at `P`, and `Q` is a point on a cycle passing through `P`, where `Q` is not an articulation
 point, then `G` is also balanced at `Q`. The other hypotheses imply that `G` is connected: `Q` is on a
-cycle, and the graph without `Q` is connected. -/
+cycle, and the graph without `Q` is connected.
+
+The argument is not Harary's, whose article was not read. Let `c` be a cycle through `Q` but not `P`. The two
+arcs, from `P`, of a cycle `z` through `P` and `Q` give a path through `P` that joins two points of `c` and
+meets `c` nowhere else, or else `c` and `z` meet only in `Q`. In the second case a path that avoids `Q` joins `z`
+to `c`, and an arc of `z` through `P` continues it to `Q`. Then `edgeProd_eq_one_of_path` applies. -/
 theorem localBalance (σ : Sym2 V → ℤˣ) {P Q : V}
     (hP : ∀ p : G.Walk P P, p.IsCycle → p.edgeProd σ = 1)
     (hPQ : ∃ z : G.Walk P P, z.IsCycle ∧ Q ∈ z.support) (hQ : (G.induce {Q}ᶜ).Preconnected)

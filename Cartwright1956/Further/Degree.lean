@@ -60,8 +60,8 @@ least one cycle: without cycles, `b(G)` is `0 / 0`. -/
 theorem SGraph.degree_eq_one_iff [Finite V] {G : SGraph V} (hne : G.cycles.Nonempty) :
     G.degree = 1 ↔ G.Balanced := positiveRatio_eq_one_iff _ G.finite_cycles hne
 
-/-- **P. 288** (`p288:probability`). The degree of balance of an s-graph is the probability that a
-randomly chosen cycle, uniform among the cycles, is positive. -/
+/-- **P. 288** (`p288:probability`). The degree of balance of an s-graph with at least one cycle is the
+probability that a randomly chosen cycle, uniform among the cycles, is positive. -/
 theorem SGraph.degree_eq_probability [Finite V] [MeasurableSpace (Finset (Sym2 V))]
     [MeasurableSingletonClass (Finset (Sym2 V))] {G : SGraph V} (hne : G.cycles.Nonempty) :
     IsProbabilityMeasure (uniformOn G.cycles) ∧
@@ -91,7 +91,8 @@ to the total number of semicycles. -/
 noncomputable def SDigraph.degree (G : SDigraph V) : ℚ := positiveRatio G.sign G.semicycles
 
 /-- **P. 288** (`p288:degree-digraph`). The degree of balance of an s-digraph lies between 0 and 1, and is
-1 if and only if the s-digraph is balanced, when it has a semicycle. -/
+1 if and only if the s-digraph is balanced, when it has a semicycle. The paper defines this degree, and
+states these properties for s-graphs only. -/
 theorem SDigraph.degree_spec [Finite V] (G : SDigraph V) : G.degree ∈ Set.Icc 0 1 ∧
     (G.semicycles.Nonempty → (G.degree = 1 ↔ G.Balanced)) :=
   ⟨positiveRatio_mem_Icc _ G.finite_semicycles, positiveRatio_eq_one_iff _ G.finite_semicycles⟩

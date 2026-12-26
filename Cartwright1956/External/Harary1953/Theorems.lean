@@ -29,8 +29,12 @@ distinct points `A`, `B` all paths joining `A` and `B` have the same sign.
 
 In a balanced graph every closed walk is positive, since removing a detour of a walk keeps its sign
 (`SimpleGraph.Walk.edgeProd_bypass`); two paths joining `A` and `B` make a closed walk. Conversely, a
-cycle is a line and a path that join the same points. Harary deletes the lines common to the two paths
-instead, and splits the rest into cycles. -/
+cycle is a line and a path that join the same points.
+
+Harary deletes the lines common to the two paths instead, and splits the rest into cycles. He says that each
+of these consists of a subpath of each path, which is false in general: the paths A x y B and A y x B leave
+the one cycle A x B y, with two subpaths of each. His conclusion holds, since each line that is left is in
+exactly one of the cycles. -/
 theorem theorem2 (pos neg : SimpleGraph V) :
     Balanced pos neg ↔ ∀ A B, A ≠ B → ∀ p q : (pos ⊔ neg).Walk A B, p.IsPath → q.IsPath →
       p.edgeProd (lineSign neg) = q.edgeProd (lineSign neg) := by

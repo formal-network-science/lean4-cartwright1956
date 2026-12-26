@@ -16,7 +16,8 @@ variable {V : Type*}
 /-- The sign of a line is the one of Harary (1953). -/
 theorem SGraph.sign_eq_lineSign (G : SGraph V) : G.sign = External.Harary1953.lineSign G.neg := rfl
 
-/-- Balance is the one of Harary (1953), who takes the cycles as closed walks. -/
+/-- Balance is the balance of `External.Harary1953`, which is stated with Mathlib's cycles: closed walks
+instead of sets of lines. -/
 theorem SGraph.balanced_iff_harary {G : SGraph V} :
     G.Balanced ↔ External.Harary1953.Balanced G.pos G.neg := G.balanced_iff_forall_isCycle
 

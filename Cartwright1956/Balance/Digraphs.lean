@@ -83,7 +83,8 @@ theorem pox_balanced_of_dislike {G : SDigraph POX} (hG : G.lines = poxLines)
     simp [SDigraph.sign_of_mem_pos, SDigraph.sign_of_mem_neg, *, hone.symm]
 
 /-- **P. 290** (`p290:unsymmetric`). Whenever the lines PO and OP are of different signs, the s-digraph
-containing them is not balanced. For the units of Fig. 6 this is the last claim of p. 285. -/
+containing them is not balanced. For the units of Fig. 6 this is the last of the three
+conclusions of p. 285. -/
 theorem not_balanced_of_unsymmetric {V : Type*} {G : SDigraph V} {P O : V} (hPO : (P, O) ∈ G.pos)
     (hOP : (O, P) ∈ G.neg) : ¬G.Balanced := by
   classical

@@ -33,7 +33,8 @@ def SGraph.toSDigraph (G : SGraph V) : SDigraph V where
   disjoint := Set.disjoint_left.2 fun l ↦ SimpleGraph.disjoint_left.1 G.disjoint l.1 l.2
 
 /-- **P. 290** (`p290:symmetric`). For a symmetric relation, balance as an s-digraph is balance as an
-s-graph. -/
+s-graph. The paper says only that s-digraphs include symmetric and unsymmetric relationships "in one
+conceptual scheme". -/
 theorem SGraph.toSDigraph_balanced_iff (G : SGraph V) : G.toSDigraph.Balanced ↔ G.Balanced := by
   classical
   have hsign (l : V × V) : G.toSDigraph.sign l = G.sign s(l.1, l.2) := rfl

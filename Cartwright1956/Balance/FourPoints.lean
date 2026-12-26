@@ -77,6 +77,12 @@ theorem fig5_balanced : fig5a.Balanced ∧ fig5b.Balanced ∧
         {C ∈ G.cycles | cycleSign G.sign C = -1}.ncard = 4 ∧ ¬G.Balanced := by
   have h {G : SGraph Point4} (hG : G ∈ ({fig5a, fig5b, fig5c, fig5d} : Set (SGraph Point4))) :
       G.cycles = sevenCycles := (fig5_cycles.2 G hG).2
+  have hnot {G : SGraph Point4} (hG : G ∈ ({fig5a, fig5b, fig5c, fig5d} : Set (SGraph Point4)))
+      (hs : cycleSign G.sign {s(.A, .B), s(.B, .C), s(.C, .A)} = -1) : ¬G.Balanced := fun hb ↦ by
+    have := hb _ (show {s(.A, .B), s(.B, .C), s(.C, .A)} ∈ G.cycles by
+      rw [h hG, Finset.mem_coe]; decide)
+    rw [hs] at this
+    exact absurd this (by decide)
   refine ⟨?_, ?_, ?_⟩
   · rw [SGraph.Balanced, AllPositive, h (by simp)]
     simp only [SGraph.sign_eq, fig5a, Finset.mem_coe]
@@ -85,11 +91,17 @@ theorem fig5_balanced : fig5a.Balanced ∧ fig5b.Balanced ∧
     simp only [SGraph.sign_eq, fig5b, Finset.mem_coe]
     decide +kernel
   · rintro G (rfl | rfl)
-    · rw [SGraph.Balanced, AllPositive, h (by simp), ncard_sep_coe]
-      simp only [SGraph.sign_eq, fig5c, Finset.mem_coe]
+    · have hs : cycleSign fig5c.sign {s(.A, .B), s(.B, .C), s(.C, .A)} = -1 := by
+        simp only [SGraph.sign_eq, fig5c]; decide +kernel
+      refine ⟨hs, ?_, hnot (by simp) hs⟩
+      rw [h (by simp), ncard_sep_coe]
+      simp only [SGraph.sign_eq, fig5c]
       decide +kernel
-    · rw [SGraph.Balanced, AllPositive, h (by simp), ncard_sep_coe]
-      simp only [SGraph.sign_eq, fig5d, Finset.mem_coe]
+    · have hs : cycleSign fig5d.sign {s(.A, .B), s(.B, .C), s(.C, .A)} = -1 := by
+        simp only [SGraph.sign_eq, fig5d]; decide +kernel
+      refine ⟨hs, ?_, hnot (by simp) hs⟩
+      rw [h (by simp), ncard_sep_coe]
+      simp only [SGraph.sign_eq, fig5d]
       decide +kernel
 
 end Cartwright1956

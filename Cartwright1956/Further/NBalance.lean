@@ -17,7 +17,8 @@ noncomputable def SGraph.degreeN (G : SGraph V) (N : ℕ) : ℚ :=
   positiveRatio G.sign {C ∈ G.cycles | C.card ≤ N}
 
 /-- **P. 289** (`p289:degree-N`). The degree of `N`-balance lies between 0 and 1, and is 1 if and only if
-the s-graph is `N`-balanced, when it has a cycle of length at most `N`. -/
+the s-graph is `N`-balanced, when it has a cycle of length at most `N`. The paper says only that this
+degree "is definable and computable for any s-graph". -/
 theorem SGraph.degreeN_spec [Finite V] (G : SGraph V) (N : ℕ) : G.degreeN N ∈ Set.Icc 0 1 ∧
     ({C ∈ G.cycles | C.card ≤ N}.Nonempty → (G.degreeN N = 1 ↔ G.NBalanced N)) :=
   have hfin := G.finite_cycles.subset (Set.sep_subset _ fun C ↦ C.card ≤ N)

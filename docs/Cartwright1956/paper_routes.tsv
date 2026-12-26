@@ -4,11 +4,12 @@
 # the theorem on paths and the structure theorem, and Harary (1955) for the theorem on local balance. Its
 # other claims are made in running text, in the captions of the figures and in footnotes. A label is the
 # printed page of the claim and a short name, and is in the docstring of the Lean result.
-# A row lists the results that the paper's argument for the claim uses. The third column is 0 where the
-# paper gives no argument ("obviously", "it is clear", "it will be apparent"): there is then no route to
-# compare.
+# A row lists the results that the paper's argument for the claim uses, or that it cites for the claim. The
+# third column is 0 where the paper gives neither ("obviously", "it is clear", "it will be apparent"): there
+# is then no route to compare.
 # Environments: `cited` is a result that the paper takes from its references; `correction` is a claim that
-# is false or incomplete as printed; `addition` is a result that ties a definition to a known object.
+# is false or incomplete as printed; `addition` is a result that the paper does not state, on one of its
+# definitions.
 #
 # The results of the references, proved in External/.
 harary1953:theorem2	cited	0	
@@ -16,14 +17,17 @@ harary1953:theorem3	cited	0
 harary1955:local-balance	cited	0	
 #
 # Heider's theory (pp. 277-281).
+p277:bad-event	claim	0	
 p278:examples	claim	0	
+p278:event	claim	0	
+p280:newcomb	claim	0	
 #
 # The concepts of graph, digraph and signed graph (pp. 281-283).
 p281:relation	claim	0	
 p281:matrix	claim	0	
 p281:fig1	claim	0	
-p282:fig2	correction	0	
-p282:fig2-cycles	claim	0	
+p283:fig2	correction	0	
+p283:fig2-cycles	claim	0	
 p283:fig3	claim	0	
 p283:cycle	addition	0	
 p283:cycle-semicycle	claim	0	
@@ -73,26 +77,27 @@ p287:influence-cliques	claim	1	p286:thm-structure
 # that b(G) lies between 0 and 1"; for the complete graph of 3 points, "since there is only one cycle".
 p288:degree-range	claim	1	
 p288:degree-one	correction	0	
-p288:probability	claim	0	
+p288:probability	correction	0	
 p288:k3	claim	1	
 p288:fig9	claim	0	
 p288:fig9-values	claim	0	
-p288:degree-digraph	claim	0	
-p289:degree-N	claim	0	
+p288:degree-digraph	addition	0	
+p289:degree-N	addition	0	
 p289:fig10	claim	1	
 p289:weights	correction	0	
 p289:thm-local	theorem	1	harary1955:local-balance
 p289:fig11-articulation	claim	0	
 p289:fig11	claim	0	
 p289:fig11-cycle	claim	0	
-p289:local-N	claim	0	
+p289:local-N	addition	0	
 #
-# Adequacy of the general theory (pp. 290-292). p290:symmetric says that an s-graph, seen as an s-digraph with
+# Adequacy of the general theory (pp. 290-292). The situations with no ~U relation remain balanced, or remain
+# imbalanced, "by having no ~U relations"; the others are vacuously balanced "since no cycle remains". p290:symmetric says that an s-graph, seen as an s-digraph with
 # both directions of each line, has the same balance.
 p290:unsymmetric	claim	0	
-p290:symmetric	claim	0	
+p290:symmetric	addition	0	
 p290:three-situations	claim	0	
 p291:no-line	claim	1	
-p291:remain	claim	0	
+p291:remain	claim	1	
 p291:counts	claim	0	
 p292:two-cycles	claim	0	

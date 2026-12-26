@@ -113,7 +113,8 @@ def heiderGraph (L notL U : Set (Sym2 POX)) (h : Disjoint L notL) : TypedSGraph 
 /-- **P. 278** (`p278:examples`). The five examples of balanced states, after Heider: P likes something
 he made (PUX, PLX); P likes what his friend likes (PLO, OLX, PLX); P dislikes what his friend dislikes
 (PLO, O~LX, P~LX); P likes what his enemy dislikes (P~LO, O~LX, PLX); and P's son likes what P likes
-(PUO, PLX, OLX). They are balanced by the paper's definition. -/
+(PUO, PLX, OLX). They are balanced by the paper's definition. The cycles of a signed graph with directed
+lines ignore the directions (p. 285), so the relations are taken without them. -/
 theorem heider_examples :
     (heiderGraph {s(.P, .X)} ∅ {s(.P, .X)} (by simp)).Balanced ∧
     (heiderGraph {s(.P, .O), s(.O, .X), s(.P, .X)} ∅ ∅ (by simp)).Balanced ∧

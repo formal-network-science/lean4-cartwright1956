@@ -35,7 +35,7 @@ def fig2Semicycles : Finset (Finset (Point4 × Point4)) :=
   {{(.A, .D), (.D, .A)}, {(.A, .D), (.D, .B), (.A, .B)}, {(.D, .A), (.D, .B), (.A, .B)}}
 
 set_option synthInstance.maxSize 512 in
-/-- **Fig. 2** (`p282:fig2`). There are three semicycles in the digraph of Fig. 2, which has five
+/-- **Fig. 2** (`p283:fig2`). There are three semicycles in the digraph of Fig. 2, which has five
 directed lines. The paper prints the third as DA, BD, AB, with a reversed arrow: Fig. 2 has the line
 DB and no line BD. -/
 theorem fig2_semicycles : fig2.ncard = 5 ∧ cyclesOf dirEnds fig2 =
@@ -49,7 +49,7 @@ theorem fig2_semicycles : fig2.ncard = 5 ∧ cyclesOf dirEnds fig2 =
     · exact triple_mem_cyclesOf .A .D .B (by decide) (by decide)
     · exact triple_mem_cyclesOf .A .D .B (by decide) (by decide)
 
-/-- **Fig. 2** (`p282:fig2-cycles`). The last two of these semicycles are not cycles; the first is. -/
+/-- **Fig. 2** (`p283:fig2-cycles`). The last two of these semicycles are not cycles; the first is. -/
 theorem fig2_dicycles : dicyclesOf fig2 = {{(.A, .D), (.D, .A)}} := by
   refine Set.Subset.antisymm (fun C hC ↦ ?_) ?_
   · have hC' := fig2_semicycles.2 ▸ dicyclesOf_subset _ hC

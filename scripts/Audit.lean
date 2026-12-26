@@ -12,6 +12,7 @@ public meta import Lean.DocString
 --       (cd .lake/packages/$p && find $p -name '*.lean' && ls $p.lean); done; } |
 --     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all /' | sort -u
 import all Cartwright1956.Adequacy.Jordan
+import all Cartwright1956.Adequacy.Units
 import all Cartwright1956.Balance.CycleWalk
 import all Cartwright1956.Balance.Digraphs
 import all Cartwright1956.Balance.FourPoints
@@ -98,12 +99,15 @@ meta def paperResults : List (String × Name) :=
   [("harary1953:theorem2", ``External.Harary1953.theorem2),
    ("harary1953:theorem3", ``External.Harary1953.theorem3),
    ("harary1955:local-balance", ``External.Harary1955.localBalance),
+   ("p277:bad-event", ``Cartwright1956.unit_not_balanced_of_bad),
    ("p278:examples", ``Cartwright1956.heider_examples),
+   ("p278:event", ``Cartwright1956.unit_balanced_of_event),
+   ("p280:newcomb", ``Cartwright1956.newcomb_outcomes),
    ("p281:relation", ``Cartwright1956.graphEquivRelation),
    ("p281:matrix", ``Cartwright1956.graph_matrix),
    ("p281:fig1", ``Cartwright1956.fig1_spec),
-   ("p282:fig2", ``Cartwright1956.fig2_semicycles),
-   ("p282:fig2-cycles", ``Cartwright1956.fig2_dicycles),
+   ("p283:fig2", ``Cartwright1956.fig2_semicycles),
+   ("p283:fig2-cycles", ``Cartwright1956.fig2_dicycles),
    ("p283:fig3", ``Cartwright1956.fig3_spec),
    ("p283:cycle", ``Cartwright1956.mem_cycles_iff_exists_walk),
    ("p283:cycle-semicycle", ``Cartwright1956.dicyclesOf_subset),

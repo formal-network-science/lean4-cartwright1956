@@ -199,7 +199,8 @@ noncomputable def SGraph.degreeNAt (G : SGraph V) (N : ℕ) (P : V) : ℚ :=
   positiveRatio G.sign {C ∈ G.cyclesAt P | C.card ≤ N}
 
 /-- **P. 289** (`p289:local-N`). The degree of local `N`-balance lies between 0 and 1, and is 1 if and only
-if the s-graph is locally `N`-balanced at the point, when there is such a cycle. -/
+if the s-graph is locally `N`-balanced at the point, when there is such a cycle. The paper says only that
+this degree "can be defined analogously to the degree of balance". -/
 theorem SGraph.degreeNAt_spec [Finite V] (G : SGraph V) (N : ℕ) (P : V) :
     G.degreeNAt N P ∈ Set.Icc 0 1 ∧
       ({C ∈ G.cyclesAt P | C.card ≤ N}.Nonempty → (G.degreeNAt N P = 1 ↔ G.NBalancedAt N P)) :=

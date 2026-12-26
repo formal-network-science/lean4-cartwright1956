@@ -1,12 +1,10 @@
 # The results the paper cites
 
-One directory per source, `Cartwright1956/External/<Source>/`, with modules
-`Cartwright1956.External.<Source>.…`,
-declarations in the namespace `External.<Source>`, and a `README.md` giving the source, the
-statement, and how the paper uses it. Each result is stated in its source's terms and proved
-(formalize-math-paper, Phase 5). These modules import Mathlib, `Cartwright1956/Basic/` and the libraries
-this repository requires, never the paper's library.
+One directory per source, with declarations in the namespace `External.<Source>` and a `README.md` that gives
+the source, the statement, the argument that proves it and the use that the paper makes of it. Each result
+is proved. These modules import Mathlib and `Cartwright1956/Basic/`, never the paper's library.
 
-A source that another repository of the collection already formalizes (lean4-netsci, a hub's
-library, or the repository of a paper) is not formalized again: its statement here is proved from
-that repository's theorem (lean4-netsci, docs/CONVENTIONS.md, Sections 4 and 6).
+| Source | Results | In the paper |
+| --- | --- | --- |
+| [`Harary1953/`](Harary1953) | Theorem 2, on paths, and Theorem 3, the structure theorem | the two theorems of p. 286 |
+| [`Harary1955/`](Harary1955) | the theorem on local balance | the theorem of p. 289 |
