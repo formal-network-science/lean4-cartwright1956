@@ -102,6 +102,7 @@ meta def paperResults : List (String × Name) :=
    ("p277:bad-event", ``Cartwright1956.unit_not_balanced_of_bad),
    ("p278:examples", ``Cartwright1956.heider_examples),
    ("p278:event", ``Cartwright1956.unit_balanced_of_event),
+   ("p279:four", ``Cartwright1956.unit_four),
    ("p280:newcomb", ``Cartwright1956.newcomb_outcomes),
    ("p281:relation", ``Cartwright1956.graphEquivRelation),
    ("p281:matrix", ``Cartwright1956.graph_matrix),

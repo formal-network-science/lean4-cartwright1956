@@ -51,12 +51,14 @@ theorem fig9_cycles : cyclesOf id fig9.edgeSet = fig9Cycles := by
     · exact triangle_mem_cyclesOf Point4.A Point4.C Point4.D (by simp only [fig9]; decide)
     · exact square_mem_cyclesOf Point4.A Point4.B Point4.C Point4.D (by simp only [fig9]; decide)
 
-/-- **Fig. 9** (`p288:fig9`). If the lines of `G` are as in Fig. 9, some of which may be negative, and if
-`G` is not balanced, then the only possible value is `b(G) = 1/3`. -/
-theorem fig9_degree {G : SGraph Point4} (hG : G.graph = fig9) (h : ¬G.Balanced) :
-    G.degree = 1 / 3 := by
-  have hcycles : G.cycles = fig9Cycles := by rw [SGraph.cycles, hG, fig9_cycles]
-  -- The sign of the cycle AB, BC, CD, DA is the product of the signs of the two triangles.
+/-- An s-graph with the lines of Fig. 9 is balanced exactly when its two triangles are positive. The sign of
+the cycle AB, BC, CD, DA is the product of their signs. -/
+theorem fig9_balanced_iff {G : SGraph Point4} (hG : G.graph = fig9) :
+    cycleSign G.sign {s(.A, .B), s(.B, .C), s(.C, .D), s(.D, .A)} =
+        cycleSign G.sign {s(.A, .B), s(.B, .C), s(.C, .A)} *
+          cycleSign G.sign {s(.A, .C), s(.C, .D), s(.D, .A)} ∧
+      (G.Balanced ↔ cycleSign G.sign {s(.A, .B), s(.B, .C), s(.C, .A)} = 1 ∧
+        cycleSign G.sign {s(.A, .C), s(.C, .D), s(.D, .A)} = 1) := by
   have h₃ : cycleSign G.sign {s(.A, .B), s(.B, .C), s(.C, .D), s(.D, .A)} =
       cycleSign G.sign {s(.A, .B), s(.B, .C), s(.C, .A)} *
         cycleSign G.sign {s(.A, .C), s(.C, .D), s(.D, .A)} := by
@@ -67,12 +69,18 @@ theorem fig9_degree {G : SGraph Point4} (hG : G.graph = fig9) (h : ¬G.Balanced)
     calc _ = G.sign s(.A, .B) * (G.sign s(.B, .C) * (G.sign s(.A, .C) * G.sign s(.A, .C) *
           (G.sign s(.C, .D) * G.sign s(.D, .A)))) := by rw [Int.units_mul_self, one_mul]
       _ = _ := by simp only [mul_assoc]
-  have hbal : G.Balanced ↔ cycleSign G.sign {s(.A, .B), s(.B, .C), s(.C, .A)} = 1 ∧
-      cycleSign G.sign {s(.A, .C), s(.C, .D), s(.D, .A)} = 1 := by
-    rw [SGraph.Balanced, AllPositive, hcycles]
-    simp only [fig9Cycles, Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton,
-      forall_eq_or_imp, forall_eq, h₃]
-    exact ⟨fun h ↦ ⟨h.1, h.2.1⟩, fun h ↦ ⟨h.1, h.2, by rw [h.1, h.2, one_mul]⟩⟩
+  refine ⟨h₃, ?_⟩
+  rw [SGraph.Balanced, AllPositive, SGraph.cycles, hG, fig9_cycles]
+  simp only [fig9Cycles, Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton,
+    forall_eq_or_imp, forall_eq, h₃]
+  exact ⟨fun h ↦ ⟨h.1, h.2.1⟩, fun h ↦ ⟨h.1, h.2, by rw [h.1, h.2, one_mul]⟩⟩
+
+/-- **Fig. 9** (`p288:fig9`). If the lines of `G` are as in Fig. 9, some of which may be negative, and if
+`G` is not balanced, then the only possible value is `b(G) = 1/3`. -/
+theorem fig9_degree {G : SGraph Point4} (hG : G.graph = fig9) (h : ¬G.Balanced) :
+    G.degree = 1 / 3 := by
+  have hcycles : G.cycles = fig9Cycles := by rw [SGraph.cycles, hG, fig9_cycles]
+  obtain ⟨h₃, hbal⟩ := fig9_balanced_iff hG
   rw [hbal] at h
   have hone : (-1 : ℤˣ) ≠ 1 := by decide
   rw [SGraph.degree, positiveRatio, hcycles, ncard_sep_coe, Set.ncard_coe_finset,

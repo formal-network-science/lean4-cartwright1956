@@ -1,0 +1,233 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Cartwright and Harary 1956: structural balance of signed graphs"
+  description: >-
+    A Lean 4 formalization of Cartwright and Harary, "Structural balance: a generalization of Heider's
+    theory" (Psychological Review, 1956). A signed graph has positive and negative lines. It is balanced if
+    every cycle is positive, that is, has an even number of negative lines.
+
+
+    Proved: a signed graph is balanced if and only if all paths joining the same pair of points have the same
+    sign; the structure theorem, that it is balanced if and only if its points separate into two subsets with
+    the positive lines inside the subsets and the negative lines between them; the theorem on local balance,
+    that balance at a point P passes to each point Q on a cycle through P that is not an articulation point;
+    the properties of the degree of balance, the proportion of the cycles that are positive; and the paper's
+    claims on signed digraphs, on relations of several types, on its figures, and on the agreement with
+    Heider's definition for two and three entities.
+
+
+    The paper takes its three theorems from Harary (1953) and Harary (1955). They are proved here too. Its claim that
+    the degree of balance is 1 exactly for balanced graphs is stated for graphs with at least one cycle, since
+    the degree is 0/0 without one.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["math.CO", "cs.SI", "physics.soc-ph"]
+  msc2020: ["05C22", "91D30", "05C38", "05C20"]
+
+sources:
+  - title: "Structural balance: a generalization of Heider's theory"
+    authors:
+      - "Dorwin Cartwright"
+      - "Frank Harary"
+    id: "https://doi.org/10.1037/h0046049"
+    type: "article"
+    location: "Psychological Review 63(5) (1956), 277-293"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "On the notion of balance of a signed graph"
+    authors:
+      - "Frank Harary"
+    id: "https://doi.org/10.1307/mmj/1028989917"
+    type: "article"
+    location: "Michigan Mathematical Journal 2(2) (1953-54), 143-146"
+    relationship: "independently-proves"
+    note: >-
+      Theorems 2 and 3, which the paper cites for its theorem on paths and its structure theorem. The proofs
+      are the formalization's own: closed walks of a balanced graph are positive, and one subset of the points
+      consists of those that a positive walk joins to a chosen point.
+  - title: "On local balance and N-balance in signed graphs"
+    authors:
+      - "Frank Harary"
+    id: "https://doi.org/10.1307/mmj/1031710532"
+    type: "article"
+    location: "Michigan Mathematical Journal 3(1) (1955-56), 37-41"
+    relationship: "independently-proves"
+    note: >-
+      The theorem on local balance, as Cartwright and Harary quote it. The article was not read, and the proof
+      is the formalization's own.
+
+related_formalizations:
+  - id: "https://github.com/LeanPool/lean-pool/tree/main/LeanPool/SignedGraphBalance"
+    relationship: "independent"
+    note: >-
+      SignedGraphBalance, by Takuya Nemoto, in LeanPool (Lean 4): the structure theorem of Harary (1953) for graphs on any
+      set of points, with loops. Its main theorems do not cover paths, local balance, the degree of balance or signed
+      digraphs. Found in the literature search; this work uses nothing from it.
+  - id: "https://github.com/google-deepmind/formal-papers/tree/main/PaperLib/Combinatorics/SignedGraph"
+    relationship: "independent"
+    note: >-
+      The library on signed graphs of formal-papers (Lean 4): the structure theorem for graphs with parallel edges and
+      loops, switching, and the clustering theorem of Davis (1967). Found in the literature search; this work uses
+      nothing from it.
+
+status:
+  scope: >-
+    Every mathematical claim of the paper is formalized and proved: its three theorems, and the claims of its
+    running text, figures and footnotes, with the results that it cites from Harary (1953) and Harary (1955). The
+    claims that the degree of balance is 1 exactly for balanced graphs, and that it is a probability, carry
+    the condition that there is a cycle. The psychological theories, the experimental results and the
+    interpretation of balance are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6"]
+      framework: "Claude Code (VS Code extension)"
+      tool_setup: >-
+        The formalize-math-paper skill (https://github.com/vltanh/formalize-math-paper): a main session
+        that wrote the inventory, the statements, the proofs, the Challenge and the documents, and
+        sub-agents of the same model as independent reviewers of the statements, of the proofs against
+        the paper, and of the report and its account of the literature.
+      cost:
+        wall_time: "WALL"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        The maintainer asked for the formalization of the paper with the formalize-math-paper skill.
+  spend_usd: "not tracked"
+  notes: >-
+    The maintainer chose the paper; Claude Code with Claude Opus 5.6 wrote the formalization and the
+    documents, with independent agent reviews of the statements, the proofs and the report. No person has
+    reviewed the proofs. See docs/Cartwright1956/CREDITS.md in the repository at the submitted commit.
+
+fidelity:
+  divergences: >-
+    Corrections: "b(G) = 1 if and only if G is balanced" is stated for s-graphs with at least one cycle, since
+    without cycles b(G) is 0/0 and the paper calls the s-graph balanced; outside the Challenge, the third
+    semicycle of Fig. 2 has the line DB, which the paper prints as BD, and the weight 1 of footnote 10 is given to
+    the cycles of length at most N. Readings: a cycle is a finite set of distinct lines, without a first point or a
+    direction, and mem_cycles_iff_exists_walk shows that these are the sets of lines of Mathlib's cycles; one
+    definition serves the cycles of s-graphs, the semicycles of s-digraphs and the cycles of s-graphs of type
+    tau; an articulation point is a point without which the graph is not connected; the influence along a path is the
+    sign of the path. Proofs: the paper proves none of its three theorems, and cites Harary (1953) and
+    Harary (1955). The proofs here are by other arguments than those of Harary (1953), and the proof of the
+    theorem on local balance is the formalization's own. Where the paper gives an argument for another claim,
+    the proof follows it.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 sub-agent: statements against the published pages"
+    - "Claude Opus 5.6 sub-agent: proofs against the paper's arguments"
+    - "Claude Opus 5.6 sub-agent: the report's findings and its account of the literature"
+  notes: >-
+    Independent agents checked every statement against the published pages before the proofs were written,
+    compared the proofs with the paper's arguments after them, and checked the report's findings and its
+    literature against the sources. No person has reviewed the work.
+
+alignment:
+  namespace: "Cartwright1956Challenge"
+  statements:
+    - source: "P. 283, cycles"
+      lean: "Cartwright1956Challenge.mem_cycles_iff_exists_walk"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "a check of the definition: the cycles of an s-graph are the sets of lines of Mathlib's cycles"
+    - source: "P. 286, theorem on paths"
+      lean: "Cartwright1956Challenge.theorem_paths"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "an s-graph is balanced if and only if all paths joining the same pair of points have the same sign"
+    - source: "P. 286, structure theorem"
+      lean: "Cartwright1956Challenge.structure_theorem"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "an s-graph is balanced if and only if its points separate into two subsets, with positive lines inside them and negative lines between them"
+    - source: "P. 287, influence within a clique"
+      lean: "Cartwright1956Challenge.influence_within"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "every path between two points of the same subset is positive"
+    - source: "P. 287, influence between cliques"
+      lean: "Cartwright1956Challenge.influence_between"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "every path between points of different subsets is negative"
+    - source: "P. 289, theorem on local balance"
+      lean: "Cartwright1956Challenge.theorem_local_balance"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "balance at P passes to a point Q on a cycle through P that is not an articulation point"
+    - source: "Fig. 11"
+      lean: "Cartwright1956Challenge.fig11_spec"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "the illustration of local balance: D is the only articulation point, and the s-graph is balanced at A, B and C only"
+    - source: "P. 288, the range of the degree of balance"
+      lean: "Cartwright1956Challenge.degree_mem_Icc"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "b(G) is between 0 and 1"
+    - source: "P. 288, degree of balance 1"
+      lean: "Cartwright1956Challenge.degree_eq_one_iff"
+      module: "Cartwright1956.Challenge"
+      status: "proved, in corrected form"
+      note: "b(G) = 1 if and only if G is balanced, for an s-graph with a cycle; the paper does not exclude the case 0/0"
+    - source: "P. 288, the complete graph of 3 points"
+      lean: "Cartwright1956Challenge.degree_complete_three"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "it has one cycle, and b(G) = 0 if G is not balanced"
+    - source: "P. 288, Fig. 9"
+      lean: "Cartwright1956Challenge.fig9_degree"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "b(G) = 1/3 if G is not balanced"
+    - source: "Caption of Fig. 9"
+      lean: "Cartwright1956Challenge.fig9_values"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "the only possible degrees of balance are 1/3 and 1"
+    - source: "Fig. 10"
+      lean: "Cartwright1956Challenge.fig10_spec"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "an s-graph that is 3-balanced and has a negative 4-cycle"
+    - source: "P. 284, three entities"
+      lean: "Cartwright1956Challenge.heider_three_entities"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "the definition agrees with Heider's when each of three entities is related to the others"
+    - source: "P. 285, two entities"
+      lean: "Cartwright1956Challenge.heider_two_entities"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "with relations of several types, balance means that all relations have the same sign"
+    - source: "P. 285, the semicycles of the P-O-X units"
+      lean: "Cartwright1956Challenge.pox_semicycles"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "the three semicycles PO, OP; PO, OX, XP; and OP, OX, XP"
+    - source: "P. 285, the balanced P-O-X units"
+      lean: "Cartwright1956Challenge.pox_balanced"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "for mutual liking and for mutual disliking, when the unit is balanced"
+    - source: "Pp. 285 and 290, unsymmetric relations"
+      lean: "Cartwright1956Challenge.not_balanced_of_unsymmetric"
+      module: "Cartwright1956.Challenge"
+      status: "proved"
+      note: "an s-digraph with lines PO and OP of different signs is not balanced"
+
+acknowledgements: >-
+  Mathlib (simple graphs, their walks, paths and cycles, and connected graphs).
