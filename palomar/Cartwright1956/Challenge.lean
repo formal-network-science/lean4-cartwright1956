@@ -3,9 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.Field.Rat
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Set.Card
-public import Mathlib.Tactic.DeriveFintype
 
 /-! # Cartwright and Harary 1956: the statements of record
 
@@ -215,7 +213,7 @@ end TypedSGraph
 
 /-- The entities of Heider's P-O-X unit: the persons `P` and `O` and the impersonal entity `X`. -/
 inductive POX | P | O | X
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
 
 /-- The lines of the P-O-X units of Fig. 6 (p. 285): each person has a relation to the other person and
 to `X`, and `X` has none. -/
@@ -223,11 +221,11 @@ def poxLines : Set (POX × POX) := {(.P, .O), (.O, .P), (.P, .X), (.O, .X)}
 
 /-- The points of Fig. 9, and of the other figures with four points. -/
 inductive Point4 | A | B | C | D
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
 
 /-- The points of Figs. 10 and 11. -/
 inductive Point6 | A | B | C | D | E | F
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
 
 /-- The graph of Fig. 9 (p. 288), without signs: the lines AB, BC, CD, DA and AC. -/
 def fig9 : SimpleGraph Point4 :=
@@ -238,14 +236,14 @@ open SimpleGraph in
 def fig10 : SGraph Point6 where
   pos := fromEdgeSet {s(.A, .F), s(.F, .E), s(.A, .E), s(.E, .D), s(.D, .B)}
   neg := fromEdgeSet {s(.A, .B), s(.B, .C), s(.C, .D)}
-  disjoint := by rw [SimpleGraph.disjoint_left]; decide
+  disjoint := by rw [fromEdgeSet_disjoint, Set.disjoint_left]; simp
 
 open SimpleGraph in
 /-- The s-graph of Fig. 11 (p. 289). -/
 def fig11 : SGraph Point6 where
   pos := fromEdgeSet {s(.A, .B), s(.C, .D), s(.D, .E), s(.D, .F)}
   neg := fromEdgeSet {s(.A, .C), s(.B, .D), s(.E, .F)}
-  disjoint := by rw [SimpleGraph.disjoint_left]; decide
+  disjoint := by rw [fromEdgeSet_disjoint, Set.disjoint_left]; simp
 
 end Cartwright1956
 -- END SHARED DEFINITIONS

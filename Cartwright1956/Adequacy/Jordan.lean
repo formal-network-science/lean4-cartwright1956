@@ -3,6 +3,7 @@ module
 public import Cartwright1956.Balance.SmallCycles
 public import Cartwright1956.Balance.Types
 public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.DeriveFintype
 
 /-! # Jordan's 64 situations (p. 291)
 

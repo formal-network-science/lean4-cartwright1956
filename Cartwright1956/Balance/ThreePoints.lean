@@ -1,6 +1,7 @@
 module
 
 public import Cartwright1956.Balance.SmallCycles
+public import Mathlib.Tactic.DeriveFintype
 
 /-! # Three entities: Figure 4 and Heider's definition (pp. 283-284) -/
 

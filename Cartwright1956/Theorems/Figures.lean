@@ -3,6 +3,7 @@ module
 public import Cartwright1956.Balance.SmallCycles
 public import Cartwright1956.Basic.Combinatorics.SimpleGraph.InducePreconnected
 public import Cartwright1956.Theorems.Structure
+public import Mathlib.Tactic.DeriveFintype
 
 /-! # Figures 7 and 8 (pp. 286-287) -/
 
@@ -46,13 +47,11 @@ theorem fig7_balanced : Fintype.card Point8 = 8 ∧ fig7.graph.edgeSet.ncard = 1
   decide
 
 /-- **Fig. 7** (`p286:fig7-paths`). All paths between A and E are negative, and all paths joining A and C
-are positive (p. 286). A's influence upon G is negative, whatever the path (p. 287). -/
+are positive. -/
 theorem fig7_paths : (∀ p : fig7.graph.Walk .A .E, p.IsPath → fig7.pathSign p = -1) ∧
-    (∀ p : fig7.graph.Walk .A .C, p.IsPath → fig7.pathSign p = 1) ∧
-    ∀ p : fig7.graph.Walk .A .G, p.IsPath → fig7.pathSign p = -1 :=
+    ∀ p : fig7.graph.Walk .A .C, p.IsPath → fig7.pathSign p = 1 :=
   ⟨fun p _ ↦ fig7_isSeparation.pathSign_eq_neg_one p (.inl (by simp)),
-    fun p _ ↦ fig7_isSeparation.pathSign_eq_one p (.inl (by simp)),
-    fun p _ ↦ fig7_isSeparation.pathSign_eq_neg_one p (.inl (by simp))⟩
+    fun p _ ↦ fig7_isSeparation.pathSign_eq_one p (.inl (by simp))⟩
 
 /-- **Fig. 7** (`p287:fig7-influence`). A's influence upon H is negative, H's influence upon G is positive,
 and A's indirect influence upon G, through H, is negative. -/
@@ -62,9 +61,21 @@ theorem fig7_influence : fig7.neg.Adj .A .H ∧ fig7.pos.Adj .H .G ∧
   have h₂ : fig7.pos.Adj .H .G := by simp [fig7]
   have h₁' : fig7.graph.Adj .A .H := .inr h₁
   have h₂' : fig7.graph.Adj .H .G := .inl h₂
-  refine ⟨h₁, h₂, .cons h₁' (.cons h₂' .nil), ?_, rfl, fig7_isSeparation.pathSign_eq_neg_one _ (.inl (by simp))⟩
-  rw [Walk.isPath_def]
-  simp
+  refine ⟨h₁, h₂, .cons h₁' (.cons h₂' .nil), ?_, rfl, ?_⟩
+  · rw [Walk.isPath_def]
+    simp
+  · have e₁ : fig7.sign s(.A, .H) = -1 := by simp [SGraph.sign_eq, fig7]
+    have e₂ : fig7.sign s(.H, .G) = 1 := by simp [SGraph.sign_eq, fig7]
+    rw [SGraph.pathSign, Walk.edges_cons, Walk.edges_cons, Walk.edges_nil]
+    simp [e₁, e₂]
+
+/-- **Fig. 7** (`p287:fig7-influence-any`). A's influence upon G is negative, regardless of the path along
+which the influence passes, since the s-graph is balanced. The proof is the one of the paper: the path
+through H is negative, and the theorem on paths gives the others the same sign. -/
+theorem fig7_influence_any (p : fig7.graph.Walk .A .G) (hp : p.IsPath) : fig7.pathSign p = -1 := by
+  obtain ⟨-, -, q, hq, -, hqs⟩ := fig7_influence
+  rw [← hqs]
+  exact (theorem_paths fig7).1 fig7_balanced.2.2.2 _ _ p q hp hq
 
 /-- The s-graph of Fig. 8 a. -/
 def fig8a : SGraph Point8 where

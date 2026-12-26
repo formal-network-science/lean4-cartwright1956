@@ -1,0 +1,2 @@
+# label	±other	reason
+*	+p283:cycle	a bridge between two forms of the same object, not a step of an argument: the paper takes a cycle as a collection of lines, Mathlib and the statements in External/ take it as a closed walk, and p283:cycle shows that the two agree

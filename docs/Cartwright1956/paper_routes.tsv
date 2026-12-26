@@ -1,0 +1,98 @@
+# label	environment	proved	cited statements
+# The source is a scan without TeX, so every row is written by hand from the printed pages. The paper has
+# three displayed theorems, which it does not number, and proves none of them: it cites Harary (1953) for
+# the theorem on paths and the structure theorem, and Harary (1955) for the theorem on local balance. Its
+# other claims are made in running text, in the captions of the figures and in footnotes. A label is the
+# printed page of the claim and a short name, and is in the docstring of the Lean result.
+# A row lists the results that the paper's argument for the claim uses. The third column is 0 where the
+# paper gives no argument ("obviously", "it is clear", "it will be apparent"): there is then no route to
+# compare.
+# Environments: `cited` is a result that the paper takes from its references; `correction` is a claim that
+# is false or incomplete as printed; `addition` is a result that ties a definition to a known object.
+#
+# The results of the references, proved in External/.
+harary1953:theorem2	cited	0	
+harary1953:theorem3	cited	0	
+harary1955:local-balance	cited	0	
+#
+# Heider's theory (pp. 277-281).
+p278:examples	claim	0	
+#
+# The concepts of graph, digraph and signed graph (pp. 281-283).
+p281:relation	claim	0	
+p281:matrix	claim	0	
+p281:fig1	claim	0	
+p282:fig2	correction	0	
+p282:fig2-cycles	claim	0	
+p283:fig3	claim	0	
+p283:cycle	addition	0	
+p283:cycle-semicycle	claim	0	
+p283:semicycle-two	claim	0	
+p283:type1	addition	0	
+p283:type1-graph	addition	0	
+#
+# Balance (pp. 283-286). Each s-graph of Fig. 4 has one cycle, whose sign the paper computes from its three
+# lines. "Thus, in particular, a cycle containing only positive lines is positive, since the number of
+# negative lines is zero, an even number." The s-graphs a and b of Fig. 5 are "therefore balanced", since
+# all seven cycles are positive. Footnote 8 gives the reason for the balance of an s-graph without cycles.
+p283:fig4-cycle	claim	0	
+p283:fig4	claim	1	p283:fig4-cycle
+p284:even	claim	0	
+p284:positive-lines	claim	1	p284:even
+p284:vacuous	claim	1	
+p284:heider3	claim	0	
+p284:fig5-cycles	claim	0	
+p284:fig5	claim	1	p284:fig5-cycles
+# The three conclusions on the P-O-X units are applied to the s-digraphs a, b and c of Fig. 6 in turn.
+p285:fig6-semicycles	claim	0	
+p285:pox-like	claim	0	
+p285:pox-dislike	claim	0	
+p285:pox-mixed	claim	0	
+p285:fig6	claim	1	p285:pox-like,p285:pox-dislike,p285:pox-mixed
+p285:object	claim	0	
+p285:type2	claim	0	
+#
+# Some theorems on balance (pp. 286-287).
+p286:thm-paths	theorem	1	harary1953:theorem2
+p286:fig7-paths	claim	0	
+p286:thm-structure	theorem	1	harary1953:theorem3
+p286:fig7	claim	1	p286:thm-structure
+p286:fig8a	claim	1	p286:thm-structure
+p286:fig8b	claim	1	p286:thm-structure
+p287:cliques	claim	1	p286:thm-structure
+p287:empty	claim	0	
+p287:empty-connected	claim	0	
+# The influence of A upon H and of H upon G gives the one of A upon G through H, and "the first theorem
+# tells us" that it is the same along every path, "since the s-graph is balanced".
+p287:fig7-influence	claim	1	
+p287:fig7-influence-any	claim	1	p286:thm-paths,p286:fig7,p287:fig7-influence
+p287:influence-any	claim	1	p286:thm-paths
+p287:influence-cliques	claim	1	p286:thm-structure
+#
+# Further concepts (pp. 287-290). "Since the number c+(G) can range from zero to c(G) inclusive, it is clear
+# that b(G) lies between 0 and 1"; for the complete graph of 3 points, "since there is only one cycle".
+p288:degree-range	claim	1	
+p288:degree-one	correction	0	
+p288:probability	claim	0	
+p288:k3	claim	1	
+p288:fig9	claim	0	
+p288:fig9-values	claim	0	
+p288:degree-digraph	claim	0	
+p289:degree-N	claim	0	
+p289:fig10	claim	1	
+p289:weights	correction	0	
+p289:thm-local	theorem	1	harary1955:local-balance
+p289:fig11-articulation	claim	0	
+p289:fig11	claim	0	
+p289:fig11-cycle	claim	0	
+p289:local-N	claim	0	
+#
+# Adequacy of the general theory (pp. 290-292). p290:symmetric says that an s-graph, seen as an s-digraph with
+# both directions of each line, has the same balance.
+p290:unsymmetric	claim	0	
+p290:symmetric	claim	0	
+p290:three-situations	claim	0	
+p291:no-line	claim	1	
+p291:remain	claim	0	
+p291:counts	claim	0	
+p292:two-cycles	claim	0	

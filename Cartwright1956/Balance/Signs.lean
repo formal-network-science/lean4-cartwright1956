@@ -1,6 +1,6 @@
 module
 
-public import Cartwright1956.Defs
+public import Cartwright1956.Concepts.Points
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Data.Int.Order.Units
 
@@ -24,9 +24,13 @@ theorem cycleSign_eq [DecidableEq L] (σ : L → ℤˣ) (C : Finset L) :
   · exact hC.neg_one_pow
   · exact (Nat.not_even_iff_odd.1 hC).neg_one_pow
 
-/-- **P. 284** (`p284:positive-lines`). A cycle containing only positive lines is positive. -/
+/-- **P. 284** (`p284:positive-lines`). A cycle containing only positive lines is positive, since the number
+of its negative lines is zero, an even number. -/
 theorem cycleSign_eq_one_of_forall {σ : L → ℤˣ} {C : Finset L} (h : ∀ l ∈ C, σ l = 1) :
-    cycleSign σ C = 1 := Finset.prod_eq_one h
+    cycleSign σ C = 1 := by
+  classical
+  have h₀ : {l ∈ C | σ l = -1} = ∅ := Finset.filter_eq_empty_iff.2 fun l hl ↦ by rw [h l hl]; decide
+  rw [cycleSign_eq, h₀, Finset.card_empty, ite_eq_left Even.zero]
 
 /-- **Footnote 8** (`p284:vacuous`). An s-graph with no cycles is balanced, "vacuously". -/
 theorem SGraph.balanced_of_cycles_eq_empty {G : SGraph V} (h : G.cycles = ∅) : G.Balanced := by

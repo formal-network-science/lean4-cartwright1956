@@ -51,8 +51,8 @@ theorem SGraph.IsSeparation.eq_empty_or_eq_empty {G : SGraph V} (hconn : G.graph
   have := (hE.pathSign_eq_one_iff p).1 hp |>.1 hA
   exact Set.disjoint_left.1 hE.isCompl.disjoint this hB
 
-/-- **P. 287** (`p287:cliques`). The relationships that occur within the two subgroups are positive, and
-those between them negative. -/
+/-- A line that joins two points of the same subset is positive, and a line that joins points of
+different subsets is negative. -/
 theorem SGraph.IsSeparation.line_sign {G : SGraph V} {E₁ E₂ : Set V} (hE : G.IsSeparation E₁ E₂)
     {A B : V} (h : G.graph.Adj A B) :
     ((A ∈ E₁ ∧ B ∈ E₁) ∨ (A ∈ E₂ ∧ B ∈ E₂) → G.pos.Adj A B) ∧
@@ -68,9 +68,7 @@ theorem SGraph.IsSeparation.line_sign {G : SGraph V} {E₁ E₂ : Set V} (hE : G
     have := hE.pos A B hp
     grind
 
-/-- **P. 287** (`p287:influence-within`). In a balanced group any influence from one point to another
-within the same clique is positive, even if it passes through individuals outside of the clique. The
-influence along a path has the sign of the path. -/
+/-- A walk that joins two points of the same subset is positive, even if it leaves the subset. -/
 theorem SGraph.IsSeparation.pathSign_eq_one {G : SGraph V} {E₁ E₂ : Set V} (hE : G.IsSeparation E₁ E₂)
     {A B : V} (p : G.graph.Walk A B) (h : (A ∈ E₁ ∧ B ∈ E₁) ∨ (A ∈ E₂ ∧ B ∈ E₂)) :
     G.pathSign p = 1 := by
@@ -80,8 +78,7 @@ theorem SGraph.IsSeparation.pathSign_eq_one {G : SGraph V} {E₁ E₂ : Set V} (
   · exact iff_of_true hA hB
   · exact iff_of_false (h₂ hA) (h₂ hB)
 
-/-- **P. 287** (`p287:influence-between`). In a balanced group the influence is negative if it goes from
-a person in one clique to a person in the other. -/
+/-- A walk that joins points of different subsets is negative. -/
 theorem SGraph.IsSeparation.pathSign_eq_neg_one {G : SGraph V} {E₁ E₂ : Set V} (hE : G.IsSeparation E₁ E₂)
     {A B : V} (p : G.graph.Walk A B) (h : (A ∈ E₁ ∧ B ∈ E₂) ∨ (A ∈ E₂ ∧ B ∈ E₁)) :
     G.pathSign p = -1 := by
@@ -91,5 +88,26 @@ theorem SGraph.IsSeparation.pathSign_eq_neg_one {G : SGraph V} {E₁ E₂ : Set 
   rcases h with ⟨hA, hB⟩ | ⟨hA, hB⟩
   · exact h₂ hB (hp.1 hA)
   · exact h₂ hA (hp.2 hB)
+
+/-- **P. 287** (`p287:cliques`). A balanced group is decomposed into two subgroups, the cliques, within
+which the relationships that occur are positive and between which they are negative. The paper reads it
+off the structure theorem. -/
+theorem SGraph.Balanced.exists_cliques {G : SGraph V} (h : G.Balanced) :
+    ∃ E₁ E₂ : Set V, IsCompl E₁ E₂ ∧ ∀ A B, G.graph.Adj A B →
+      ((A ∈ E₁ ∧ B ∈ E₁) ∨ (A ∈ E₂ ∧ B ∈ E₂) → G.pos.Adj A B) ∧
+      ((A ∈ E₁ ∧ B ∈ E₂) ∨ (A ∈ E₂ ∧ B ∈ E₁) → G.neg.Adj A B) :=
+  let ⟨E₁, E₂, hE⟩ := (structure_theorem G).1 h
+  ⟨E₁, E₂, hE.isCompl, fun _ _ hAB ↦ hE.line_sign hAB⟩
+
+/-- **P. 287** (`p287:influence-cliques`). In a balanced group any influence from one point to another
+within the same clique is positive, even if it passes through individuals outside of the clique, and it
+is negative if it goes from a person in one clique to a person in the other. The influence along a path
+has the sign of the path, and the cliques are the subsets of the structure theorem. -/
+theorem SGraph.Balanced.exists_influence {G : SGraph V} (h : G.Balanced) :
+    ∃ E₁ E₂ : Set V, G.IsSeparation E₁ E₂ ∧ ∀ (A B : V) (p : G.graph.Walk A B), p.IsPath →
+      ((A ∈ E₁ ∧ B ∈ E₁) ∨ (A ∈ E₂ ∧ B ∈ E₂) → G.pathSign p = 1) ∧
+      ((A ∈ E₁ ∧ B ∈ E₂) ∨ (A ∈ E₂ ∧ B ∈ E₁) → G.pathSign p = -1) :=
+  let ⟨E₁, E₂, hE⟩ := (structure_theorem G).1 h
+  ⟨E₁, E₂, hE, fun _ _ p _ ↦ ⟨hE.pathSign_eq_one p, hE.pathSign_eq_neg_one p⟩⟩
 
 end Cartwright1956

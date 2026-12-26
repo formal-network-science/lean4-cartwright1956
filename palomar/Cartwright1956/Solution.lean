@@ -48,14 +48,14 @@ every path that joins them is positive, even if it leaves the subset. -/
 theorem influence_within [Finite V] {G : SGraph V} {E₁ E₂ : Set V} (hE : G.IsSeparation E₁ E₂) {A B : V}
     (h : (A ∈ E₁ ∧ B ∈ E₁) ∨ (A ∈ E₂ ∧ B ∈ E₂)) (p : G.graph.Walk A B) (hp : p.IsPath) :
     G.pathSign p = 1 :=
-  hE.pathSign_eq_one p h
+  have _ := hp; hE.pathSign_eq_one p h
 
 /-- **Influence between cliques** (p. 287). For two points of different subsets of the structure theorem,
 every path that joins them is negative. -/
 theorem influence_between [Finite V] {G : SGraph V} {E₁ E₂ : Set V} (hE : G.IsSeparation E₁ E₂) {A B : V}
     (h : (A ∈ E₁ ∧ B ∈ E₂) ∨ (A ∈ E₂ ∧ B ∈ E₁)) (p : G.graph.Walk A B) (hp : p.IsPath) :
     G.pathSign p = -1 :=
-  hE.pathSign_eq_neg_one p h
+  have _ := hp; hE.pathSign_eq_neg_one p h
 
 /-- **Theorem** on local balance (p. 289). If a connected s-graph `G` is balanced at `P`, and `Q` is a
 point on a cycle passing through `P`, where `Q` is not an articulation point, then `G` is also balanced
@@ -63,7 +63,7 @@ at `Q`. -/
 theorem theorem_local_balance [Finite V] {G : SGraph V} (hG : G.graph.Connected) {P Q : V}
     (hP : G.BalancedAt P) (hPQ : ∃ C ∈ G.cyclesAt P, PassesThrough id C Q)
     (hQ : ¬IsArticulationPoint G.graph Q) : G.BalancedAt Q :=
-  Cartwright1956.theorem_local_balance hP hPQ hQ
+  have _ := hG; Cartwright1956.theorem_local_balance hP hPQ hQ
 
 /-- **Fig. 11** (p. 289). The graph is connected, D is its only articulation point, the s-graph is
 locally balanced at the points A, B, C and not at D, E, F, and a cycle through A passes through B and

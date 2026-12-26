@@ -32,4 +32,11 @@ theorem theorem_paths (G : SGraph V) :
     rw [(Walk.isPath_iff_nil.1 hp).eq_nil, (Walk.isPath_iff_nil.1 hq).eq_nil]
   · exact h A B hAB p q hp hq
 
+/-- **P. 287** (`p287:influence-any`). In a balanced s-graph the sign of the influence exerted by any
+point upon any other is the same, no matter what path is followed. The paper reads it off the theorem
+on paths. -/
+theorem SGraph.Balanced.pathSign_eq {G : SGraph V} (h : G.Balanced) {A B : V} {p q : G.graph.Walk A B}
+    (hp : p.IsPath) (hq : q.IsPath) : G.pathSign p = G.pathSign q :=
+  (theorem_paths G).1 h A B p q hp hq
+
 end Cartwright1956
