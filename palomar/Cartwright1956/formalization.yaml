@@ -92,14 +92,14 @@ automation:
   methods:
     - method: "agent"
       models: ["claude-opus-5-6"]
-      framework: "Claude Code (VS Code extension)"
+      framework: "Claude Code 2.1.358 (VS Code extension)"
       tool_setup: >-
         The formalize-math-paper skill (https://github.com/vltanh/formalize-math-paper): a main session
         that wrote the inventory, the statements, the proofs, the Challenge and the documents, and
         sub-agents of the same model as independent reviewers of the statements, of the proofs against
         the paper, and of the report and its account of the literature.
       cost:
-        wall_time: "WALL"
+        wall_time: "1.0 h elapsed; 0.4 h of sub-agent work"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: >-
