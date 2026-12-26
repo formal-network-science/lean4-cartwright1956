@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Cartwright1956.Challenge",
+  "solution_module": "Cartwright1956.Solution",
+  "theorem_names": [
+    "Cartwright1956Challenge.mem_cycles_iff_exists_walk",
+    "Cartwright1956Challenge.theorem_paths",
+    "Cartwright1956Challenge.structure_theorem",
+    "Cartwright1956Challenge.influence_within",
+    "Cartwright1956Challenge.influence_between",
+    "Cartwright1956Challenge.theorem_local_balance",
+    "Cartwright1956Challenge.fig11_spec",
+    "Cartwright1956Challenge.degree_mem_Icc",
+    "Cartwright1956Challenge.degree_eq_one_iff",
+    "Cartwright1956Challenge.degree_complete_three",
+    "Cartwright1956Challenge.fig9_degree",
+    "Cartwright1956Challenge.fig9_values",
+    "Cartwright1956Challenge.fig10_spec",
+    "Cartwright1956Challenge.heider_three_entities",
+    "Cartwright1956Challenge.heider_two_entities",
+    "Cartwright1956Challenge.pox_semicycles",
+    "Cartwright1956Challenge.pox_balanced",
+    "Cartwright1956Challenge.not_balanced_of_unsymmetric"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -53,8 +53,8 @@ def cycleSign (σ : L → ℤˣ) (C : Finset L) : ℤˣ := ∏ l ∈ C, σ l
 /-- All the cycles of the collection `S` are positive. -/
 def AllPositive (σ : L → ℤˣ) (S : Set (Finset L)) : Prop := ∀ C ∈ S, cycleSign σ C = 1
 
-/-- The ratio of the number of positive cycles of the collection `S` to the number of its cycles.
-With no cycle, it is `0 / 0`, which is `0` in Lean. -/
+/-- The ratio of the number of positive cycles of the collection `S` to the number of its cycles, for a
+finite collection. With no cycle, it is `0 / 0`, which is `0` in Lean. -/
 noncomputable def positiveRatio (σ : L → ℤˣ) (S : Set (Finset L)) : ℚ :=
   ({C ∈ S | cycleSign σ C = 1}.ncard : ℚ) / S.ncard
 
@@ -118,7 +118,8 @@ structure IsSeparation (E₁ E₂ : Set V) : Prop where
 end SGraph
 
 /-- An **articulation point** of a connected graph: a point whose removal, with all lines to which it
-is incident, results in a disconnected graph (p. 289 and footnote 12). -/
+is incident, results in a disconnected graph (p. 289 and footnote 12). The paper uses the notion for
+connected graphs only. -/
 def IsArticulationPoint {V : Type*} (G : SimpleGraph V) (Q : V) : Prop :=
   ¬(G.induce {Q}ᶜ).Preconnected
 
@@ -193,7 +194,7 @@ inductive POX | P | O | X
 to `X`, and `X` has none. -/
 def poxLines : Set (POX × POX) := {(.P, .O), (.O, .P), (.P, .X), (.O, .X)}
 
-/-- The points of Fig. 9. -/
+/-- The points of Fig. 9, and of the other figures with four points. -/
 inductive Point4 | A | B | C | D
   deriving DecidableEq, Fintype
 

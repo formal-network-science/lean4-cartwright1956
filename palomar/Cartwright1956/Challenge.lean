@@ -17,10 +17,11 @@ Review 63 (1956), 277-293, <https://doi.org/10.1037/h0046049>.
 - Points form a finite type `V`. An s-graph (`SGraph`) is a pair of disjoint simple graphs, of its
   positive and of its negative lines, and `G.graph` is their union. Signs are elements of `ℤˣ`, the
   group of `1` and `-1`.
-- "A cycle is a collection of lines": a cycle is a finite set of lines, so that the number of cycles
-  `c(G)` does not count a cycle once for each starting point and direction. `IsCycle` is one definition
-  for the cycles of s-graphs, the semicycles of s-digraphs and the cycles of s-graphs of type `τ`.
-  The cycles of an s-graph are the sets of lines of Mathlib's cycles (`mem_cycles_iff_exists_walk`).
+- A cycle is a finite set of lines (the paper calls a path, and a semicycle, "a collection of lines",
+  p. 283), so that the number of cycles `c(G)` does not count a cycle once for each starting point and
+  direction. `IsCycle` is one definition for the cycles of s-graphs, the semicycles of s-digraphs and the
+  cycles of s-graphs of type `τ`. The cycles of an s-graph are the sets of lines of Mathlib's cycles
+  (`mem_cycles_iff_exists_walk`).
 - Balance and its variants say that all cycles of a collection are positive (`AllPositive`), and the
   degree of balance is the proportion of the positive ones (`positiveRatio`).
 
@@ -79,8 +80,8 @@ def cycleSign (σ : L → ℤˣ) (C : Finset L) : ℤˣ := ∏ l ∈ C, σ l
 /-- All the cycles of the collection `S` are positive. -/
 def AllPositive (σ : L → ℤˣ) (S : Set (Finset L)) : Prop := ∀ C ∈ S, cycleSign σ C = 1
 
-/-- The ratio of the number of positive cycles of the collection `S` to the number of its cycles.
-With no cycle, it is `0 / 0`, which is `0` in Lean. -/
+/-- The ratio of the number of positive cycles of the collection `S` to the number of its cycles, for a
+finite collection. With no cycle, it is `0 / 0`, which is `0` in Lean. -/
 noncomputable def positiveRatio (σ : L → ℤˣ) (S : Set (Finset L)) : ℚ :=
   ({C ∈ S | cycleSign σ C = 1}.ncard : ℚ) / S.ncard
 
@@ -144,7 +145,8 @@ structure IsSeparation (E₁ E₂ : Set V) : Prop where
 end SGraph
 
 /-- An **articulation point** of a connected graph: a point whose removal, with all lines to which it
-is incident, results in a disconnected graph (p. 289 and footnote 12). -/
+is incident, results in a disconnected graph (p. 289 and footnote 12). The paper uses the notion for
+connected graphs only. -/
 def IsArticulationPoint {V : Type*} (G : SimpleGraph V) (Q : V) : Prop :=
   ¬(G.induce {Q}ᶜ).Preconnected
 
@@ -219,7 +221,7 @@ inductive POX | P | O | X
 to `X`, and `X` has none. -/
 def poxLines : Set (POX × POX) := {(.P, .O), (.O, .P), (.P, .X), (.O, .X)}
 
-/-- The points of Fig. 9. -/
+/-- The points of Fig. 9, and of the other figures with four points. -/
 inductive Point4 | A | B | C | D
   deriving DecidableEq, Fintype
 
@@ -297,11 +299,12 @@ theorem theorem_local_balance [Finite V] {G : SGraph V} (hG : G.graph.Connected)
   sorry
 
 /-- **Fig. 11** (p. 289). The graph is connected, D is its only articulation point, the s-graph is
-locally balanced at the points A, B, C and not at D, E, F, and D is on a cycle through A. -/
+locally balanced at the points A, B, C and not at D, E, F, and a cycle through A passes through B and
+through D. -/
 theorem fig11_spec : fig11.graph.Connected ∧
     (∀ Q, IsArticulationPoint fig11.graph Q ↔ Q = .D) ∧
     (∀ Q, fig11.BalancedAt Q ↔ Q = .A ∨ Q = .B ∨ Q = .C) ∧
-    ∃ C ∈ fig11.cyclesAt .A, PassesThrough id C .D := by
+    ∃ C ∈ fig11.cyclesAt .A, PassesThrough id C .B ∧ PassesThrough id C .D := by
   sorry
 
 /-- **The degree of balance** (p. 288) lies between 0 and 1. -/
